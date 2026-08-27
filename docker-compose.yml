@@ -1,0 +1,16 @@
+services:
+  iptv-refresh:
+    build: .
+    container_name: iptv-refresh
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-8088}:8080"
+      - "127.0.0.1:${NOVNC_PORT:-6080}:6080"
+    environment:
+      SOURCE_URL: "${SOURCE_URL:-https://iptv.cqshushu.com/index.php?t=migu&province=tj&limit=6}"
+      REFRESH_INTERVAL_MINUTES: "${REFRESH_INTERVAL_MINUTES:-360}"
+      PAGE_TIMEOUT_SECONDS: "${PAGE_TIMEOUT_SECONDS:-60}"
+      HISTORY_LIMIT: "${HISTORY_LIMIT:-100}"
+    volumes:
+      - ./data:/data
+    shm_size: "1gb"
